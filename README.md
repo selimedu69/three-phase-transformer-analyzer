@@ -55,14 +55,22 @@ python3 main.py
 
 ## Mathematical Model
 
-- **Efficiency:**
-  $$\eta(x, \cos\phi) = \frac{x \, S_{\text{rated}} \cos\phi}{x \, S_{\text{rated}} \cos\phi + P_c + x^2 P_{cu,\text{fl}}} \times 100\%$$
-- **Maximum Efficiency Condition:**
-  $$x_{\max} = \sqrt{\frac{P_c}{P_{cu,\text{fl}}}}$$
-- **Exact Phasor Voltage Regulation:**
-  $$VR\% = \frac{|\mathbf{V}_{2,\text{L}} + \mathbf{I}_2 (R_{eq} + j X_{eq})| - |\mathbf{V}_{2,\text{L}}|}{|\mathbf{V}_{2,\text{L}}|} \times 100\%$$
-- **Capacitor Bank Sizing (PFC):**
-  $$Q_c = P_{\text{load}} \left(\tan\phi_1 - \tan\phi_2\right)$$
+**Efficiency:**
+```math
+\eta(x, \cos\phi) = \frac{x \cdot S_{\text{rated}} \cos\phi}{x \cdot S_{\text{rated}} \cos\phi + P_c + x^2 P_{cu,\text{fl}}} \times 100\%
+```
+**Maximum Efficiency Condition:**
+```math
+x_{\max} = \sqrt{\frac{P_c}{P_{cu,\text{fl}}}}
+```
+**Exact Phasor Voltage Regulation:**
+```math
+VR\% = \frac{\left|\mathbf{V}_{2,\text{L}} + \mathbf{I}_2 (R_{eq} + j X_{eq})\right| - \left|\mathbf{V}_{2,\text{L}}\right|}{\left|\mathbf{V}_{2,\text{L}}\right|} \times 100\%
+```
+**Capacitor Bank Sizing (PFC):**
+```math
+Q_c = P_{\text{load}} \left(\tan\phi_1 - \tan\phi_2\right)
+```
 
 ## Default Case Study (250 kVA, 10 kV / 400 V, 50 Hz, Dyn11)
 
