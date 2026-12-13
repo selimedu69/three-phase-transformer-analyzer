@@ -39,6 +39,11 @@ def compute_equivalent_circuit(s_kva, v1_line, v2_line, p_oc_w, i_oc_a, p_sc_w, 
     p_oc_ph = p_oc_w / 3.0
     r_c = (v2_ph ** 2) / p_oc_ph if p_oc_ph > 0 else float("inf")
     i_c = v2_ph / r_c if r_c != float("inf") else 0.0
+    if i_c > i_oc_a:
+        raise ValueError(
+            f"Invalid OC test data: core-loss current I_c ({i_c:.2f} A) exceeds "
+            f"no-load current I_oc ({i_oc_a:.2f} A). Increase I_oc or decrease P_oc."
+        )
     i_m = math.sqrt(max(i_oc_a ** 2 - i_c ** 2, 1e-12))
     x_m = v2_ph / i_m
 

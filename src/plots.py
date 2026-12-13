@@ -22,7 +22,8 @@ def draw_efficiency_plot(fig, params, op):
     ax.set_xlabel("Load Factor [%]")
     ax.set_ylabel("Efficiency [%]")
     ax.set_xlim(0, 125)
-    ax.set_ylim(90, 99.6)
+    min_eff = float(calc_efficiency(0.10, 0.70, params))
+    ax.set_ylim(max(0.0, min(85.0, min_eff - 3.0)), 100.0)
     ax.grid(True, alpha=0.35)
     ax.legend(loc="lower right", fontsize=8.5)
     fig.tight_layout()
@@ -68,7 +69,8 @@ def draw_pfc_plot(fig, pfc):
     bars1 = ax1.bar(labels, vr_vals, color=["#b83a3a", "#2e7d32"], width=0.5, edgecolor="black")
     ax1.axhline(5.0, color="black", linestyle="--", lw=1.0, label="5% Limit")
     for bar, val in zip(bars1, vr_vals):
-        ax1.text(bar.get_x() + bar.get_width() / 2, val + 0.15, f"{val:.2f}%", ha="center", fontweight="bold")
+        y_pos = val + 0.15 if val >= 0 else val - 0.35
+        ax1.text(bar.get_x() + bar.get_width() / 2, y_pos, f"{val:.2f}%", ha="center", fontweight="bold")
     ax1.set_title("Voltage Regulation", fontweight="bold")
     ax1.set_ylabel("VR [%]")
     ax1.set_ylim(min(0, min(vr_vals) - 1), max(5.8, max(vr_vals) + 1.2))

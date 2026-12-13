@@ -74,7 +74,7 @@ class ThreePhaseTransformerApp(tk.Tk):
         main_pane.pack(fill="both", expand=True)
 
         # Left panel: input controls
-        left_col = ttk.Frame(main_pane, width=330)
+        left_col = ttk.Frame(main_pane, width=355)
         left_col.pack(side="left", fill="y", padx=(0, 12))
         left_col.pack_propagate(False)
 
@@ -89,9 +89,10 @@ class ThreePhaseTransformerApp(tk.Tk):
             textvariable=self.conn_var,
             values=["D-Y (Delta-Wye)", "Y-Y (Wye-Wye)", "D-D (Delta-Delta)", "Y-D (Wye-Delta)"],
             state="readonly",
-            width=18,
+            width=15,
         )
         conn_cb.grid(row=0, column=1, columnspan=2, sticky="ew", pady=3, padx=(4, 4))
+        conn_cb.bind("<<ComboboxSelected>>", lambda _e: self.on_calculate())
 
         fields = [
             ("Rated Power (S):", self.s_kva_var, "kVA"),
@@ -191,7 +192,9 @@ class ThreePhaseTransformerApp(tk.Tk):
     def _on_slider_move(self, _value=None):
         self.load_lbl.config(text=f"Load Factor: {self.load_pct_var.get():.1f} %")
         self.pf_lbl.config(text=f"Power Factor (cos φ): {self.pf_var.get():.2f}")
-        self.on_calculate(silent=True)
+        if self._slider_after_id is not None:
+            self.after_cancel(self._slider_after_id)
+        self._slider_after_id = self.after(25, self._run_slider_update)
 
     def _run_slider_update(self):
         self._slider_after_id = None
