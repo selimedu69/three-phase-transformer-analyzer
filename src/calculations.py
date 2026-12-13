@@ -33,7 +33,7 @@ def compute_equivalent_circuit(s_kva, v1_line, v2_line, p_oc_w, i_oc_a, p_sc_w, 
         "Y-D": ("Yd1",   "-30° (LV lags HV)"),
     }
     vector_group, phase_shift = vector_map.get(connection, ("Custom", "0°"))
-    delta_sec_factor = 1.0
+    delta_sec_factor = 3.0 if connection.endswith("-D") else 1.0  # Delta impedance is 3x Y
 
     # Open-circuit branch (Rc, Xm)
     p_oc_ph = p_oc_w / 3.0
@@ -119,7 +119,7 @@ def calc_operating_point(x, pf, lagging, params):
     vr_exact = ((v2_nl_mag - v2) / v2) * 100.0
     sin_phi = math.sqrt(max(0.0, 1.0 - pf ** 2))
     sign = +1.0 if lagging else -1.0
-    vr_approx = x * (params["R_pu"] * pf + params["X_pu"] * sin_phi) * 100.0
+    vr_approx = x * (params["R_pu"] * pf + sign * params["X_pu"] * sin_phi) * 100.0
 
     # Output power, losses, and efficiency
     p_out = x * params["S_total"] * pf
