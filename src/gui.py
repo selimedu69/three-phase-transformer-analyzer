@@ -210,8 +210,17 @@ class ThreePhaseTransformerApp(tk.Tk):
             self._render_single_tab(tab_idx, params, op, pfc)
             self._dirty_tabs.discard(tab_idx)
 
-    # Load peak overload preset (VR > 5%)
+    # Reset transformer specs to default and load peak overload (VR > 5%)
     def load_peak_preset(self):
+        self.conn_var.set("D-Y (Delta-Wye)")
+        self.s_kva_var.set("250")
+        self.v1_var.set("10000")
+        self.v2_var.set("400")
+        self.p_oc_var.set("425")
+        self.i_oc_var.set("3.60")
+        self.p_sc_var.set("3250")
+        self.uk_var.set("5.0")
+
         self.load_pct_var.set(116.7)
         self.pf_var.set(0.72)
         self.mode_var.set("lagging")
